@@ -106,5 +106,24 @@
 </div>
     </div>
   </main>
+
+  <script>
+  window.addEventListener('click', (event) => {
+    const button = event.target.closest?.('#upsell-checkout a.checkout-button');
+    if (!button) return;
+
+    const url = new URL(button.href);
+    const tracking = new Set(['fbclid', '_fbc', '_fbp', 'src', 'sck']);
+
+    for (const key of [...url.searchParams.keys()]) {
+      const name = key.toLowerCase();
+      if (name.startsWith('utm_') || tracking.has(name)) {
+        url.searchParams.delete(key);
+      }
+    }
+
+    button.href = url.href;
+  }, { capture: true });
+</script>
 </body>
 </html>
