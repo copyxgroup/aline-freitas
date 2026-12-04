@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Painel financeiro · Dra. Aline Freitas</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" defer></script>
+</head>
+<body>
+<header class="mast"><div class="wrap identity"><div class="seal" aria-hidden="true">AF</div><div><strong>Dra. Aline Freitas</strong><span>Viver Sem Dietas</span></div></div></header>
+<main class="wrap">
+<section class="intro"><div><p class="eyebrow">Gestão financeira</p><h1>Painel financeiro</h1><p class="subtitle">Acompanhe vendas, investimento e resultado por dia.</p></div><span class="mode" id="mode">Dados de demonstração</span></section>
+<form id="filter" class="controls">
+<div class="presets" aria-label="Período rápido"><button type="button" data-days="inicio" aria-pressed="false">Desde o início</button><button type="button" data-days="1" aria-pressed="false">Hoje</button><button type="button" data-days="7" aria-pressed="true">7 dias</button><button type="button" data-days="30" aria-pressed="false">30 dias</button></div>
+<div class="dates"><label>De <input type="date" id="from" min="2026-11-21" required></label><label>Até <input type="date" id="to" min="2026-11-21" required></label><button class="primary">Aplicar</button><button id="refresh" type="button">Atualizar</button></div>
+</form>
+<p id="notice" role="status" hidden></p>
+<p id="refresh-status" class="refresh-status" role="status"></p>
+<section id="summary" class="cards" aria-label="Totais do período"></section>
+<section class="panel"><div class="section-head"><div><h2>Desempenho diário</h2><p id="period"></p></div><div class="legend"><span><i></i>Faturamento bruto</span><span><i></i>Gastos</span></div></div><div id="chart" class="chart" aria-label="Gráfico de faturamento bruto e gastos por dia"></div></section>
+<section class="panel"><div class="section-head"><div><h2>Fechamento por dia</h2><p>Valores em reais</p></div><button id="csv" type="button">Exportar CSV</button></div>
+<div class="table-scroll" tabindex="0" aria-label="Tabela de fechamento diário"><table><thead><tr><th>Data</th><th>Gastos</th><th>Imposto</th><th>Vendas</th><th>Faturamento Bruto</th><th>Lucro</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="footnote" id="notes"></p>
+<p class="footnote">Cotação de referência: US$ 1 = R$ 5,75, salvo ajuste diário.</p></section>
+</main>
+<footer class="wrap">Dra. Aline Freitas <span>·</span> Fontes: Hubla e Meta Ads</footer>
+</body></html>
