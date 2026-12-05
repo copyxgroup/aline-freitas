@@ -9,4 +9,4 @@ COPY dashboard-aline-ca1/deploy-nginx/iniciar.sh ./iniciar.sh
 RUN sed -i 's/\r$//' ./iniciar.sh && chmod +x ./iniciar.sh && nginx -t
 ENV PORT=3000 HOST=127.0.0.1 DASHBOARD_AUTO_SYNC=1 DASHBOARD_LOCAL_PREVIEW=0
 EXPOSE 80
-CMD ["sh", "/opt/painel/iniciar.sh"]
+CMD ["env", "PORT=3000", "HOST=127.0.0.1", "sh", "/opt/painel/iniciar.sh"]
