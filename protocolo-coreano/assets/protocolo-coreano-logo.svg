@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="118" viewBox="0 0 520 118" role="img" aria-labelledby="title desc">
+  <title id="title">Protocolo Coreano</title>
+  <desc id="desc">Símbolo de uma xícara com uma folha, nas cores verde e âmbar, ao lado do nome Protocolo Coreano.</desc>
+  <g transform="translate(8 8)">
+    <circle cx="51" cy="51" r="48" fill="#F8F5EC" stroke="#285943" stroke-width="4"/>
+    <path d="M28 48h43v17a16 16 0 0 1-16 16h-11a16 16 0 0 1-16-16V48Z" fill="#DDE8DC" stroke="#285943" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M71 53h7a10 10 0 0 1 0 20h-9" fill="none" stroke="#285943" stroke-width="4" stroke-linecap="round"/>
+    <path d="M46 41c-2-9 3-12 7-17 5 6 6 11 1 17" fill="none" stroke="#B97630" stroke-width="4" stroke-linecap="round"/>
+    <path d="M55 39c4-10 12-12 18-10-1 8-6 14-18 14" fill="#B97630"/>
+    <path d="M39 90h39" stroke="#285943" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g fill="#285943" font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="122" y="55" font-size="27" letter-spacing="2.8">PROTOCOLO</text>
+    <text x="120" y="91" font-size="39" letter-spacing="1.6">COREANO</text>
+  </g>
+  <path d="M120 63h350" stroke="#B97630" stroke-width="2"/>
+</svg>

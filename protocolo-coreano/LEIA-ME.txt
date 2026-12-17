@@ -1,0 +1,3 @@
+Protocolo Coreano — funil brasileiro
+
+Envie index.html e a pasta assets/ para a raiz pública do site. O pacote inclui logo e imagens locais, estilos da paleta e quiz atualizado.
