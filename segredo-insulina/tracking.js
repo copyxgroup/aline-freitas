@@ -48,8 +48,58 @@
     return `${url.origin}${url.pathname}${safe.size ? `?${safe}` : ""}`;
   }
 
+  function firePixelEvent(stepKey, funnelName) {
+    const meta = typeof window.fbq === "function";
+    const tiktok = window.ttq && typeof window.ttq.track === "function";
+    const funnel = funnelName || FUNNEL;
+
+    if (stepKey === "24_analise" || stepKey === "25_resultado") {
+      if (window.__wlInsulinaQuizCompleted) return;
+      window.__wlInsulinaQuizCompleted = true;
+      if (meta) {
+        window.fbq("track", "CompleteRegistration", {
+          content_name: "quiz_finalizado",
+          status: true
+        });
+      }
+      if (tiktok) {
+        window.ttq.track("CompleteRegistration", {
+          content_type: "product",
+          content_id: funnel,
+          description: "quiz_finalizado"
+        });
+      }
+      return;
+    }
+
+    if (stepKey === "29_initiate_checkout") {
+      if (window.__wlInsulinaCheckoutFired) return;
+      window.__wlInsulinaCheckoutFired = true;
+      if (meta) {
+        window.fbq("track", "InitiateCheckout", {
+          content_name: funnel,
+          content_category: "quiz",
+          value: 37.0,
+          currency: "BRL"
+        });
+      }
+      if (tiktok) {
+        window.ttq.track("InitiateCheckout", {
+          contents: [{
+            content_id: funnel,
+            content_type: "product",
+            content_name: "Segredo da Insulina"
+          }],
+          value: 37.0,
+          currency: "BRL"
+        });
+      }
+    }
+  }
+
   window.trackStep = function (stepKey, funnelName) {
     if (!stepKey) return Promise.resolve();
+    firePixelEvent(stepKey, funnelName);
     return fetch(`${SUPABASE_URL}/rest/v1/quiz_tracking`, {
       method: "POST",
       keepalive: true,
