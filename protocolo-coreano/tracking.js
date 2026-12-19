@@ -49,22 +49,61 @@
   }
 
   function firePixelEvent(stepKey, funnelName) {
-    if (typeof window.fbq !== "function") return;
+    const meta = typeof window.fbq === "function";
+    const tiktok = window.ttq && typeof window.ttq.track === "function";
     const funnel = funnelName || FUNNEL;
-    if (stepKey === "29_initiate_checkout") {
-      window.fbq("track", "InitiateCheckout", {
-        content_name: funnel,
-        content_category: "quiz",
-        value: 37.0,
-        currency: "BRL"
-      });
+
+    if (stepKey === "24_analise" || stepKey === "25_resultado") {
+      if (window.__koreaQuizCompleted) return;
+      window.__koreaQuizCompleted = true;
+      if (meta) {
+        window.fbq("track", "CompleteRegistration", {
+          content_name: "quiz_finalizado",
+          status: true
+        });
+      }
+      if (tiktok) {
+        window.ttq.track("CompleteRegistration", {
+          content_type: "product",
+          content_id: funnel,
+          description: "quiz_finalizado"
+        });
+      }
       return;
     }
-    window.fbq("trackCustom", "QuizStep", {
-      step: stepKey.slice(0, 2),
-      step_key: stepKey,
-      funnel: funnel
-    });
+
+    if (stepKey === "29_initiate_checkout") {
+      if (window.__koreaCheckoutFired) return;
+      window.__koreaCheckoutFired = true;
+      if (meta) {
+        window.fbq("track", "InitiateCheckout", {
+          content_name: funnel,
+          content_category: "quiz",
+          value: 37.0,
+          currency: "BRL"
+        });
+      }
+      if (tiktok) {
+        window.ttq.track("InitiateCheckout", {
+          contents: [{
+            content_id: funnel,
+            content_type: "product",
+            content_name: "Protocolo Coreano"
+          }],
+          value: 37.0,
+          currency: "BRL"
+        });
+      }
+      return;
+    }
+
+    if (meta) {
+      window.fbq("trackCustom", "QuizStep", {
+        step: stepKey.slice(0, 2),
+        step_key: stepKey,
+        funnel: funnel
+      });
+    }
   }
 
   window.trackStep = function (stepKey, funnelName) {
